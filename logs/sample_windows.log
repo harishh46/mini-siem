@@ -1,0 +1,29 @@
+2026-02-19 02:10:00 EventID=4625 FailureReason=UnknownUser TargetUser=administrator SourceIP=192.168.1.100 Port=3389
+2026-02-19 02:10:05 EventID=4625 FailureReason=BadPassword TargetUser=administrator SourceIP=192.168.1.100 Port=3389
+2026-02-19 02:10:10 EventID=4625 FailureReason=BadPassword TargetUser=administrator SourceIP=192.168.1.100 Port=3389
+2026-02-19 02:10:15 EventID=4625 FailureReason=BadPassword TargetUser=administrator SourceIP=192.168.1.100 Port=3389
+2026-02-19 02:10:20 EventID=4625 FailureReason=BadPassword TargetUser=administrator SourceIP=192.168.1.100 Port=3389
+2026-02-19 08:30:00 EventID=4624 LogonType=10 TargetUser=jsmith SourceIP=172.16.0.10 Port=3389
+2026-02-19 09:15:00 EventID=4624 LogonType=10 TargetUser=analyst1 SourceIP=172.16.0.20 Port=3389
+2026-02-19 11:00:00 EventID=4625 FailureReason=BadPassword TargetUser=svc_account SourceIP=10.0.0.55 Port=3389
+2026-02-19 11:00:05 EventID=4625 FailureReason=BadPassword TargetUser=svc_account SourceIP=10.0.0.55 Port=3389
+2026-02-19 14:00:00 EventID=4624 LogonType=10 TargetUser=admin SourceIP=192.168.2.100 Port=3389
+2026-02-19 03:30:00 EventID=4624 LogonType=10 TargetUser=nightshift SourceIP=10.0.0.80 Port=3389
+2026-02-19 15:00:00 EventID=4625 FailureReason=AccountLocked TargetUser=testuser SourceIP=203.0.113.10 Port=3389
+2026-02-19 15:00:01 EventID=4625 FailureReason=AccountLocked TargetUser=testuser SourceIP=203.0.113.10 Port=3389
+2026-02-19 15:00:02 EventID=4625 FailureReason=AccountLocked TargetUser=testuser SourceIP=203.0.113.10 Port=3389
+2026-02-19 15:00:03 EventID=4625 FailureReason=AccountLocked TargetUser=testuser SourceIP=203.0.113.10 Port=3389
+2026-02-19 15:00:04 EventID=4625 FailureReason=AccountLocked TargetUser=testuser SourceIP=203.0.113.10 Port=3389
+2026-02-19 15:00:05 EventID=4625 FailureReason=AccountLocked TargetUser=testuser SourceIP=203.0.113.10 Port=3389
+2026-02-19 10:00:00 Connection SourceIP=10.0.0.200 Port=80
+2026-02-19 10:00:01 Connection SourceIP=10.0.0.200 Port=443
+2026-02-19 10:00:02 Connection SourceIP=10.0.0.200 Port=8080
+2026-02-19 10:00:03 Connection SourceIP=10.0.0.200 Port=22
+2026-02-19 10:00:04 Connection SourceIP=10.0.0.200 Port=23
+2026-02-19 10:00:05 Connection SourceIP=10.0.0.200 Port=25
+2026-02-19 10:00:06 Connection SourceIP=10.0.0.200 Port=53
+2026-02-19 10:00:07 Connection SourceIP=10.0.0.200 Port=110
+2026-02-19 10:00:08 Connection SourceIP=10.0.0.200 Port=143
+2026-02-19 10:00:09 Connection SourceIP=10.0.0.200 Port=993
+2026-02-19 10:00:10 Connection SourceIP=10.0.0.200 Port=3306
+2026-02-19 10:00:11 Connection SourceIP=10.0.0.200 Port=5432

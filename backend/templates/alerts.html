@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🚨 Security Alerts</h1>
+    <p class="page-subtitle">All detected security alerts with severity levels</p>
+</div>
+
+{% if alerts %}
+<div class="table-info">
+    <span>Showing {{ alerts | length }} alert(s)</span>
+</div>
+<div class="table-wrapper">
+    <table class="data-table" id="alerts-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Alert Type</th>
+                <th>Severity</th>
+                <th>Source IP</th>
+                <th>Timestamp</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alert in alerts %}
+            <tr class="alert-row alert-{{ alert.severity | lower }}">
+                <td>{{ alert.id }}</td>
+                <td class="alert-type-cell">{{ alert.alert_type }}</td>
+                <td>
+                    <span class="severity-badge severity-{{ alert.severity | lower }}">
+                        {% if alert.severity == 'HIGH' %}🔴{% elif alert.severity == 'MEDIUM' %}🟡{% else %}🔵{% endif
+                        %}
+                        {{ alert.severity }}
+                    </span>
+                </td>
+                <td class="ip-cell">{{ alert.source_ip }}</td>
+                <td>{{ alert.timestamp }}</td>
+                <td class="desc-cell">{{ alert.description }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">✅</div>
+    <h2>No Alerts Detected</h2>
+    <p>No security alerts have been generated yet. Go to the <a href="{{ url_for('dashboard') }}">Dashboard</a> and
+        collect logs to begin analysis.</p>
+</div>
+{% endif %}
+{% endblock %}

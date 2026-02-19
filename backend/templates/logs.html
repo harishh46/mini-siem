@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Logs{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📋 Collected Logs</h1>
+    <p class="page-subtitle">All log entries collected from Linux and Windows sources</p>
+</div>
+
+{% if logs %}
+<div class="table-info">
+    <span>Showing {{ logs | length }} log entries</span>
+</div>
+<div class="table-wrapper">
+    <table class="data-table" id="logs-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>Source IP</th>
+                <th>Username</th>
+                <th>Event Type</th>
+                <th>Raw Log</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr
+                class="{% if log.event_type == 'failed_login' %}row-warning{% elif log.event_type == 'successful_login' %}row-success{% else %}row-info{% endif %}">
+                <td>{{ log.id }}</td>
+                <td>{{ log.timestamp }}</td>
+                <td class="ip-cell">{{ log.source_ip }}</td>
+                <td>{{ log.username }}</td>
+                <td>
+                    <span class="event-badge event-{{ log.event_type | replace('_', '-') }}">
+                        {{ log.event_type | replace('_', ' ') | title }}
+                    </span>
+                </td>
+                <td class="raw-log-cell" title="{{ log.raw_log }}">
+                    {{ log.raw_log[:80] }}{% if log.raw_log | length > 80 %}...{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <h2>No Logs Collected Yet</h2>
+    <p>Go to the <a href="{{ url_for('dashboard') }}">Dashboard</a> and click "Collect & Analyze Logs" to start.</p>
+</div>
+{% endif %}
+{% endblock %}

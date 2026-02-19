@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>📊 Security Dashboard</h1>
+    <form action="{{ url_for('collect_logs') }}" method="POST" class="collect-form">
+        <button type="submit" class="btn btn-primary" id="collect-btn">
+            🔄 Collect & Analyze Logs
+        </button>
+    </form>
+</div>
+
+<!-- Summary Cards -->
+<div class="card-grid">
+    <div class="card card-total-logs">
+        <div class="card-icon">📋</div>
+        <div class="card-content">
+            <h3>Total Logs</h3>
+            <p class="card-value">{{ total_logs }}</p>
+        </div>
+    </div>
+
+    <div class="card card-total-alerts">
+        <div class="card-icon">🚨</div>
+        <div class="card-content">
+            <h3>Total Alerts</h3>
+            <p class="card-value">{{ total_alerts }}</p>
+        </div>
+    </div>
+
+    <div class="card card-high">
+        <div class="card-icon">🔴</div>
+        <div class="card-content">
+            <h3>High Severity</h3>
+            <p class="card-value">{{ high_alerts }}</p>
+        </div>
+    </div>
+
+    <div class="card card-medium">
+        <div class="card-icon">🟡</div>
+        <div class="card-content">
+            <h3>Medium Severity</h3>
+            <p class="card-value">{{ medium_alerts }}</p>
+        </div>
+    </div>
+
+    <div class="card card-low">
+        <div class="card-icon">🔵</div>
+        <div class="card-content">
+            <h3>Low Severity</h3>
+            <p class="card-value">{{ low_alerts }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Two-Column Layout -->
+<div class="dashboard-grid">
+    <!-- Top Attacking IPs -->
+    <div class="panel">
+        <h2 class="panel-title">🎯 Top Attacking IPs</h2>
+        {% if top_ips %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>IP Address</th>
+                    <th>Alert Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ip, count in top_ips %}
+                <tr>
+                    <td>
+                        {% if loop.index == 1 %}
+                        <span class="rank rank-1">🥇</span>
+                        {% elif loop.index == 2 %}
+                        <span class="rank rank-2">🥈</span>
+                        {% elif loop.index == 3 %}
+                        <span class="rank rank-3">🥉</span>
+                        {% else %}
+                        <span class="rank">#{{ loop.index }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="ip-cell">{{ ip }}</td>
+                    <td><span class="count-badge">{{ count }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">No attacking IPs detected yet. Click "Collect & Analyze Logs" to start.</p>
+        {% endif %}
+    </div>
+
+    <!-- Severity Distribution -->
+    <div class="panel">
+        <h2 class="panel-title">📊 Alert Severity Distribution</h2>
+        <div class="severity-chart">
+            {% set total = high_alerts + medium_alerts + low_alerts %}
+            {% if total > 0 %}
+            <div class="bar-chart">
+                <div class="bar-row">
+                    <span class="bar-label">HIGH</span>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-high" style="width: {{ (high_alerts / total * 100) | round(1) }}%">
+                        </div>
+                    </div>
+                    <span class="bar-value">{{ high_alerts }}</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">MEDIUM</span>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-medium" style="width: {{ (medium_alerts / total * 100) | round(1) }}%">
+                        </div>
+                    </div>
+                    <span class="bar-value">{{ medium_alerts }}</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">LOW</span>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-low" style="width: {{ (low_alerts / total * 100) | round(1) }}%"></div>
+                    </div>
+                    <span class="bar-value">{{ low_alerts }}</span>
+                </div>
+            </div>
+            {% else %}
+            <p class="no-data">No alerts to display yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Recent Alerts Table -->
+<div class="panel full-width">
+    <h2 class="panel-title">⚡ Recent Alerts</h2>
+    {% if recent_alerts %}
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Source IP</th>
+                    <th>Timestamp</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alert in recent_alerts %}
+                <tr class="alert-row alert-{{ alert.severity | lower }}">
+                    <td>{{ alert.id }}</td>
+                    <td>{{ alert.alert_type }}</td>
+                    <td>
+                        <span class="severity-badge severity-{{ alert.severity | lower }}">
+                            {{ alert.severity }}
+                        </span>
+                    </td>
+                    <td class="ip-cell">{{ alert.source_ip }}</td>
+                    <td>{{ alert.timestamp }}</td>
+                    <td class="desc-cell">{{ alert.description }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="no-data">No alerts detected yet. Click "Collect & Analyze Logs" to begin monitoring.</p>
+    {% endif %}
+</div>
+{% endblock %}
